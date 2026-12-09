@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KopiKita — Kopitiam Order &amp; Bill</title>
+  <!-- Compiled CSS from style.scss -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- App Shell: centers like a mobile app on laptop, full width on phone -->
+  <div class="app-shell">
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="brand-badge">☕</div>
+        <p class="eyebrow">KOPIKITA EXPRESS</p>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to order your kopitiam favourites.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter username (e.g. ali)"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password (e.g. 1234)"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <!-- Friendly error message box -->
+          <p id="login-error" class="error-message" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+
+        <div class="demo-hint">
+          <strong>Demo Account:</strong> Username <code>ali</code> &bull; Password <code>1234</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP SCREEN ==================== -->
+    <div id="app-screen" class="app-screen" hidden>
+      <!-- Top Header -->
+      <header class="top-header">
+        <div>
+          <p class="eyebrow">KOPIKITA EXPRESS</p>
+          <h1 class="page-title">Kopitiam Order</h1>
+        </div>
+        <button id="profile-btn" class="avatar-btn" title="Account &amp; Logout" aria-label="Account">
+          <span id="user-initial">A</span>
+        </button>
+      </header>
+
+      <!-- HOME VIEW -->
+      <main id="home-view" class="main-content">
+        <!-- Category Filter Pills -->
+        <div class="category-pills" role="tablist" aria-label="Menu Categories">
+          <button class="pill active" data-category="All">All</button>
+          <button class="pill" data-category="Drinks">Kopi &amp; Teh</button>
+          <button class="pill" data-category="Toast">Toast &amp; Eggs</button>
+          <button class="pill" data-category="Mains">Noodles &amp; Rice</button>
+        </div>
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <h2>The Best Dishes</h2>
+          <span id="item-count" class="item-count">6 items</span>
+        </div>
+
+        <!-- Horizontal Scrollable Cards -->
+        <div id="menu-carousel" class="menu-carousel">
+          <!-- Cards are rendered by JavaScript -->
+        </div>
+
+        <!-- Pagination Dots -->
+        <div id="carousel-dots" class="carousel-dots" aria-hidden="true"></div>
+
+        <!-- Selected Item Quick Action Bar -->
+        <div id="selected-bar" class="selected-bar">
+          <div>
+            <p class="selected-label">Selected</p>
+            <p id="selected-name" class="selected-name">Kopi O Kosong</p>
+          </div>
+          <button id="add-selected-btn" class="btn-add-small">+ Add to Order</button>
+        </div>
+
+        <!-- Friendly Feedback Toast -->
+        <p id="app-toast" class="app-toast" role="status" hidden></p>
+
+        <!-- Promo / Info Banners (inspired by cafe delivery layout) -->
+        <section class="promo-section">
+          <div class="promo-card">
+            <div class="promo-text">
+              <h3>Table &amp; Takeaway</h3>
+              <p>Freshly brewed kopi &amp; hot toast ready in 10 mins.</p>
+            </div>
+            <div class="promo-icon">🛵</div>
+          </div>
+
+          <div class="promo-card">
+            <div class="promo-text">
+              <h3>Student Combo</h3>
+              <p>10% service charge included clearly in your bill.</p>
+            </div>
+            <div class="promo-icon">🏷️</div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ORDER / BILL VIEW -->
+      <main id="order-view" class="main-content" hidden>
+        <div class="section-header">
+          <h2>Your Order &amp; Bill</h2>
+          <button id="clear-order-btn" class="btn-text-danger">Clear Order</button>
+        </div>
+
+        <!-- Order Items List -->
+        <div id="order-list" class="order-list">
+          <!-- Order items rendered by JavaScript -->
+        </div>
+
+        <!-- Empty Order State -->
+        <div id="empty-order" class="empty-state" hidden>
+          <p class="empty-emoji">🧾</p>
+          <p>Your order is empty.</p>
+          <button id="go-menu-btn" class="btn-primary">Browse Menu</button>
+        </div>
+
+        <!-- Bill Summary -->
+        <div id="bill-summary" class="bill-summary" hidden>
+          <div class="bill-row">
+            <span>Subtotal</span>
+            <span id="subtotal-amount">$0.00</span>
+          </div>
+          <div class="bill-row">
+            <span>Service Charge (10%)</span>
+            <span id="service-amount">$0.00</span>
+          </div>
+          <div class="bill-row total">
+            <span>Total</span>
+            <span id="total-amount">$0.00</span>
+          </div>
+          <button id="place-order-btn" class="btn-primary">Place Order</button>
+        </div>
+      </main>
+
+      <!-- PROFILE / ACCOUNT VIEW -->
+      <main id="profile-view" class="main-content" hidden>
+        <div class="profile-card">
+          <div class="profile-avatar-lg" id="profile-initial">A</div>
+          <h2 id="profile-name">Ali bin Ahmad</h2>
+          <p class="subtitle">Registered Kopitiam Member</p>
+          <button id="logout-btn" class="btn-outline-danger">Sign Out</button>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation Bar with Floating Center Order Button -->
+      <nav class="bottom-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-view="home-view">
+          <span class="nav-icon">🏠</span>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-center-btn" data-view="order-view" aria-label="View Order">
+          <span class="nav-center-icon">🛍️</span>
+          <span id="cart-badge" class="cart-badge" hidden>0</span>
+        </button>
+
+        <button class="nav-item" data-view="profile-view">
+          <span class="nav-icon">👤</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

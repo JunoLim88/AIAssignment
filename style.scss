@@ -1,0 +1,676 @@
+// ==========================================================================
+// KopiKita — Kopitiam Order & Bill (Beginner-Friendly SCSS)
+// ==========================================================================
+
+// 1. Color & Font Variables
+$bg-outer: #2c343d;
+$bg-app: #f7f9fc;
+$white: #ffffff;
+$navy: #14324a;
+$blue-primary: #0f76b8;
+$blue-soft: #e6f0fa;
+$cream-card: #fff6cf;
+$cream-border: #e7dba3;
+$text-muted: #6c7a89;
+$danger: #d94848;
+$success: #1f8f5f;
+
+$font-main: "Segoe UI", system-ui, -apple-system, sans-serif;
+$radius-lg: 20px;
+$radius-md: 14px;
+$shadow-soft: 0 10px 24px rgba(20, 50, 74, 0.08);
+
+// 2. Base Reset
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// Ensure the HTML hidden attribute always hides elements, even flex containers
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: $font-main;
+  background-color: $bg-outer;
+  color: $navy;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+// 3. App Shell (375px+ mobile-first, centered frame on laptop)
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: $bg-app;
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+// 4. Login Screen
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  .login-card {
+    width: 100%;
+    background: $white;
+    padding: 28px 22px;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-soft;
+    text-align: center;
+
+    .brand-badge {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: $blue-soft;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 4px 0 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: $text-muted;
+      margin-bottom: 20px;
+    }
+  }
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: $blue-primary;
+  text-transform: uppercase;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 14px;
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #dce4ec;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: $blue-primary;
+    }
+  }
+}
+
+.error-message {
+  background: #fdecec;
+  color: $danger;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.demo-hint {
+  margin-top: 16px;
+  font-size: 12px;
+  color: $text-muted;
+  background: $bg-app;
+  padding: 10px;
+  border-radius: 10px;
+
+  code {
+    background: $white;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: $navy;
+    font-weight: 600;
+  }
+}
+
+// 5. Buttons
+.btn-primary {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 12px;
+  background: $blue-primary;
+  color: $white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.92;
+  }
+}
+
+.btn-add-small {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: $blue-primary;
+  color: $white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-text-danger {
+  background: none;
+  border: none;
+  color: $danger;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-outline-danger {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid $danger;
+  border-radius: 12px;
+  background: transparent;
+  color: $danger;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+// 6. Top Header
+.app-screen {
+  padding-bottom: 92px; // space for bottom navigation
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 12px;
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .avatar-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid $blue-primary;
+    background: $blue-soft;
+    color: $navy;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+  }
+}
+
+.main-content {
+  padding: 0 20px;
+}
+
+// 7. Category Filter Pills
+.category-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    border: none;
+    background: $blue-soft;
+    color: $navy;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: $blue-primary;
+      color: $white;
+    }
+  }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .item-count {
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+// 8. Horizontal Scrollable Menu Cards (Expand Outwards When Selected)
+.menu-carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 14px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.menu-card {
+  flex: 0 0 175px;
+  scroll-snap-align: center;
+  border-radius: $radius-lg;
+  padding: 16px;
+  color: $white;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  // Color themes for cards
+  &.theme-gold {
+    background: linear-gradient(160deg, #ebd07f, #d7b255);
+  }
+  &.theme-blue {
+    background: linear-gradient(160deg, #79b8e6, #5398cc);
+  }
+  &.theme-lavender {
+    background: linear-gradient(160deg, #9eb2df, #7d93cb);
+  }
+  &.theme-coral {
+    background: linear-gradient(160deg, #e59886, #cd7562);
+  }
+
+  // Expands outwards a little when selected
+  &.selected {
+    transform: scale(1.06);
+    box-shadow: 0 14px 26px rgba(20, 50, 74, 0.22);
+    outline: 3px solid $white;
+  }
+
+  .fav-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: $navy;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .card-emoji {
+    width: 82px;
+    height: 82px;
+    margin: 14px auto 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+  }
+
+  .card-price {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #cdd8e3;
+
+    &.active {
+      width: 18px;
+      border-radius: 999px;
+      background: $blue-primary;
+    }
+  }
+}
+
+// Selected Item Quick Action Bar
+.selected-bar {
+  background: $white;
+  border-radius: $radius-md;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: $shadow-soft;
+  margin-bottom: 14px;
+
+  .selected-label {
+    font-size: 11px;
+    color: $text-muted;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .selected-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.app-toast {
+  background: #e7f6ef;
+  color: $success;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+// 9. Promo Banners
+.promo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.promo-card {
+  background: $cream-card;
+  border: 1.5px solid $cream-border;
+  border-radius: $radius-md;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  h3 {
+    font-size: 15px;
+    color: #8a5612;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 12px;
+    color: #6f5a38;
+    line-height: 1.4;
+  }
+
+  .promo-icon {
+    font-size: 32px;
+  }
+}
+
+// 10. Order & Bill View
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.order-item {
+  background: $white;
+  border-radius: $radius-md;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: $shadow-soft;
+
+  .order-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .order-emoji {
+      font-size: 26px;
+    }
+
+    h4 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    p {
+      font-size: 12px;
+      color: $text-muted;
+    }
+  }
+
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: $blue-soft;
+      color: $navy;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    span {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  }
+}
+
+.empty-state {
+  background: $white;
+  border-radius: $radius-lg;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: $shadow-soft;
+
+  .empty-emoji {
+    font-size: 38px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: $text-muted;
+    margin-bottom: 16px;
+  }
+}
+
+.bill-summary {
+  background: $white;
+  border-radius: $radius-lg;
+  padding: 16px;
+  box-shadow: $shadow-soft;
+
+  .bill-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: $text-muted;
+
+    &.total {
+      font-size: 17px;
+      font-weight: 800;
+      color: $navy;
+      border-top: 1px solid #e6ecf2;
+      padding-top: 10px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+  }
+}
+
+// 11. Profile View
+.profile-card {
+  background: $white;
+  border-radius: $radius-lg;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: $shadow-soft;
+
+  .profile-avatar-lg {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: $blue-soft;
+    color: $navy;
+    font-size: 26px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: 14px;
+    margin: 6px 0 20px;
+  }
+}
+
+// 12. Bottom Navigation Bar
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 70px;
+  background: $white;
+  border-top: 1px solid #e6ecf2;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 20;
+
+  .nav-item {
+    background: none;
+    border: none;
+    color: $text-muted;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 3px;
+    cursor: pointer;
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    &.active {
+      color: $blue-primary;
+    }
+  }
+
+  .nav-center-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    border: 4px solid $bg-app;
+    background: $blue-primary;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transform: translateY(-16px) rotate(45deg);
+    box-shadow: 0 8px 18px rgba(15, 118, 184, 0.35);
+    cursor: pointer;
+    position: relative;
+
+    .nav-center-icon {
+      transform: rotate(-45deg);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      transform: rotate(-45deg);
+      background: $danger;
+      color: $white;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+  }
+}
