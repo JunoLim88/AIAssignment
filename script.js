@@ -4,58 +4,66 @@
 
 // 1. Pre-registered user account (so you can log in right away)
 const REGISTERED_USER = {
-  username: "ali",
+  username: "Xavier",
   password: "1234",
-  displayName: "Ali bin Ahmad"
+  displayName: "Xavier Cortez"
 };
 
 // 2. Kopitiam Menu Data
+// Tip: Put your own photos in an "images/" folder and set the path in `image` (e.g. "images/kopi.jpg").
+// If `image` is empty or the file is missing, it falls back to the emoji.
 const MENU_ITEMS = [
   {
     id: 1,
-    name: "Kopi O Kosong",
+    name: "Café Solo",
     category: "Drinks",
     price: 1.80,
+    image: "https://static.vecteezy.com/system/resources/thumbnails/044/788/015/small_2x/a-cup-of-coffee-on-on-transparent-background-free-png.png",
     emoji: "☕",
     theme: "theme-gold"
   },
   {
     id: 2,
-    name: "Teh Tarik",
+    name: "Té Estirado",
     category: "Drinks",
     price: 2.20,
+    image: "https://png.pngtree.com/png-clipart/20250607/original/pngtree-aromatic-teh-tarik-in-glass-mug-with-spoon-png-image_21134441.png",
     emoji: "🧋",
     theme: "theme-blue"
   },
   {
     id: 3,
-    name: "Kaya Butter Toast",
+    name: "Tostada con Mantequilla y Kaya",
     category: "Toast",
     price: 2.80,
+    image: "https://static.vecteezy.com/system/resources/thumbnails/069/882/161/small_2x/modern-multigrain-kaya-toast-healthy-toast-isolated-on-transparent-background-png.png",
     emoji: "🍞",
     theme: "theme-lavender"
   },
   {
     id: 4,
-    name: "Half-Boiled Eggs",
+    name: "Huevos Pasados ​​por Agua",
     category: "Toast",
     price: 2.40,
+    image: "https://static.vecteezy.com/system/resources/thumbnails/058/269/209/small/delicious-soft-boiled-eggs-with-soy-sauce-glaze-in-white-bowl-free-png.png",
     emoji: "🥚",
     theme: "theme-coral"
   },
   {
     id: 5,
-    name: "Nasi Lemak",
+    name: "Arroz con Leche de Coco",
     category: "Mains",
     price: 5.50,
+    image: "https://png.pngtree.com/png-clipart/20240608/original/pngtree-nasi-lemak-spices-white-popular-photo-png-image_15282367.png",
     emoji: "🍛",
     theme: "theme-gold"
   },
   {
     id: 6,
-    name: "Mee Goreng",
+    name: "Fideos Fritos",
     category: "Mains",
     price: 5.00,
+    image: "https://png.pngtree.com/png-clipart/20240306/original/pngtree-stir-fried-noodles-isolated-png-image_14526890.png",
     emoji: "🍜",
     theme: "theme-blue"
   }
@@ -112,14 +120,14 @@ loginForm.addEventListener("submit", function (event) {
 
   // Friendly error if fields are empty
   if (usernameInput === "" || passwordInput === "") {
-    loginError.textContent = "Please enter both your username and password.";
+    loginError.textContent = "Por favor, introduce tanto tu nombre de Usuario como tu Contraseña.";
     loginError.hidden = false;
     return;
   }
 
-  // Check against our pre-registered user
+  // Check against our pre-registered user (case-insensitive username)
   if (
-    usernameInput.toLowerCase() === REGISTERED_USER.username &&
+    usernameInput.toLowerCase() === REGISTERED_USER.username.toLowerCase() &&
     passwordInput === REGISTERED_USER.password
   ) {
     loginError.hidden = true;
@@ -127,7 +135,7 @@ loginForm.addEventListener("submit", function (event) {
     localStorage.setItem("kopikita_logged_in", "true");
     showScreen(true);
   } else {
-    loginError.textContent = "Wrong username or password. Try ali / 1234.";
+    loginError.textContent = "Nombre de Usuario o Contraseña incorrectos. Try Xavier / 1234.";
     loginError.hidden = false;
   }
 });
@@ -174,9 +182,20 @@ function renderMenu() {
       card.classList.add("selected"); // Expands card outwards
     }
 
+    // Show custom image if provided, otherwise fall back to emoji
+    const mediaHtml = item.image
+      ? '<img class="card-img" src="' +
+        item.image +
+        '" alt="' +
+        item.name +
+        '" onerror="this.outerHTML=\'' +
+        item.emoji +
+        '\'" />'
+      : item.emoji;
+
     card.innerHTML =
       '<div class="fav-badge">♥</div>' +
-      '<div class="card-emoji">' + item.emoji + "</div>" +
+      '<div class="card-emoji">' + mediaHtml + "</div>" +
       '<div class="card-price">$' + item.price.toFixed(2) + "</div>" +
       '<div class="card-title">' + item.name + "</div>";
 
@@ -257,7 +276,7 @@ function addToOrder(itemId) {
 
   saveOrder();
   renderOrder();
-  showToast("Added " + menuItem.name + " to your order!");
+  showToast("¡Añadido " + menuItem.name + " a tu pedido!");
 }
 
 addSelectedBtn.addEventListener("click", function () {
@@ -321,7 +340,7 @@ function renderOrder() {
         '<span class="order-emoji">' + item.emoji + "</span>" +
         "<div>" +
           "<h4>" + item.name + "</h4>" +
-          "<p>$" + item.price.toFixed(2) + " each</p>" +
+          "<p>$" + item.price.toFixed(2) + " cada</p>" +
         "</div>" +
       "</div>" +
       '<div class="qty-controls">' +
@@ -359,7 +378,7 @@ document.getElementById("clear-order-btn").addEventListener("click", function ()
 // Place Order button
 document.getElementById("place-order-btn").addEventListener("click", function () {
   if (order.length === 0) return;
-  alert("Order placed! Thank you for ordering with KopiKita.");
+  alert("¡Pedido realizado! Gracias por comprar en Cafetería.");
   order = [];
   saveOrder();
   renderOrder();

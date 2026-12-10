@@ -15,27 +15,27 @@
     <section id="login-screen" class="login-screen">
       <div class="login-card">
         <div class="brand-badge">☕</div>
-        <p class="eyebrow">KOPIKITA EXPRESS</p>
-        <h1>Welcome Back</h1>
-        <p class="subtitle">Sign in to order your kopitiam favourites.</p>
+        <p class="eyebrow">Cafetería Exprés</p>
+        <h1>Bienvenido de nuevo</h1>
+        <p class="subtitle">Inicia sesión para pedir tus productos favoritos de la cafetería.</p>
 
         <form id="login-form" novalidate>
           <div class="form-group">
-            <label for="username">Username</label>
+            <label for="username">Usuario</label>
             <input
               type="text"
               id="username"
-              placeholder="Enter username (e.g. ali)"
+              placeholder="Introduce de Usuario (e.g. Xavier)"
               autocomplete="username"
             />
           </div>
 
           <div class="form-group">
-            <label for="password">Password</label>
+            <label for="password">Contraseña</label>
             <input
               type="password"
               id="password"
-              placeholder="Enter password (e.g. 1234)"
+              placeholder="Introduce la Contraseña (e.g. 1234)"
               autocomplete="current-password"
             />
           </div>
@@ -43,11 +43,11 @@
           <!-- Friendly error message box -->
           <p id="login-error" class="error-message" role="alert" hidden></p>
 
-          <button type="submit" class="btn-primary">Sign In</button>
+          <button type="submit" class="btn-primary">Iniciar Sesión</button>
         </form>
 
         <div class="demo-hint">
-          <strong>Demo Account:</strong> Username <code>ali</code> &bull; Password <code>1234</code>
+          <strong>Demo Account:</strong> Username <code>Xavier</code> &bull; Password <code>1234</code>
         </div>
       </div>
     </section>
@@ -57,11 +57,11 @@
       <!-- Top Header -->
       <header class="top-header">
         <div>
-          <p class="eyebrow">KOPIKITA EXPRESS</p>
-          <h1 class="page-title">Kopitiam Order</h1>
+          <p class="eyebrow">Cafetería Exprés</p>
+          <h1 class="page-title">Pedido en Cafetería</h1>
         </div>
         <button id="profile-btn" class="avatar-btn" title="Account &amp; Logout" aria-label="Account">
-          <span id="user-initial">A</span>
+          <span id="user-initial">X</span>
         </button>
       </header>
 
@@ -69,16 +69,16 @@
       <main id="home-view" class="main-content">
         <!-- Category Filter Pills -->
         <div class="category-pills" role="tablist" aria-label="Menu Categories">
-          <button class="pill active" data-category="All">All</button>
-          <button class="pill" data-category="Drinks">Kopi &amp; Teh</button>
-          <button class="pill" data-category="Toast">Toast &amp; Eggs</button>
-          <button class="pill" data-category="Mains">Noodles &amp; Rice</button>
+          <button class="pill active" data-category="All">Todo</button>
+          <button class="pill" data-category="Drinks">Café &amp; Té</button>
+          <button class="pill" data-category="Toast">Tostadas &amp; Huevos</button>
+          <button class="pill" data-category="Mains">Fideos &amp; Arroz</button>
         </div>
 
         <!-- Section Header -->
         <div class="section-header">
-          <h2>The Best Dishes</h2>
-          <span id="item-count" class="item-count">6 items</span>
+          <h2>Los Mejores Platos</h2>
+          <span id="item-count" class="item-count">6 elementos</span>
         </div>
 
         <!-- Horizontal Scrollable Cards -->
@@ -92,10 +92,10 @@
         <!-- Selected Item Quick Action Bar -->
         <div id="selected-bar" class="selected-bar">
           <div>
-            <p class="selected-label">Selected</p>
-            <p id="selected-name" class="selected-name">Kopi O Kosong</p>
+            <p class="selected-label">Seleccionado</p>
+            <p id="selected-name" class="selected-name">Café Solo</p>
           </div>
-          <button id="add-selected-btn" class="btn-add-small">+ Add to Order</button>
+          <button id="add-selected-btn" class="btn-add-small">+ Añadir al Pedido</button>
         </div>
 
         <!-- Friendly Feedback Toast -->
@@ -105,16 +105,16 @@
         <section class="promo-section">
           <div class="promo-card">
             <div class="promo-text">
-              <h3>Table &amp; Takeaway</h3>
-              <p>Freshly brewed kopi &amp; hot toast ready in 10 mins.</p>
+              <h3>Mesa &amp; Llevar</h3>
+              <p>Café recién preparado &amp; Tostadas calientes listas en 10 minutos.</p>
             </div>
             <div class="promo-icon">🛵</div>
           </div>
 
           <div class="promo-card">
             <div class="promo-text">
-              <h3>Student Combo</h3>
-              <p>10% service charge included clearly in your bill.</p>
+              <h3>Combo para Estudiantes</h3>
+              <p>El cargo por servicio del 10 % está claramente incluido en su factura.</p>
             </div>
             <div class="promo-icon">🏷️</div>
           </div>
@@ -124,8 +124,8 @@
       <!-- ORDER / BILL VIEW -->
       <main id="order-view" class="main-content" hidden>
         <div class="section-header">
-          <h2>Your Order &amp; Bill</h2>
-          <button id="clear-order-btn" class="btn-text-danger">Clear Order</button>
+          <h2>Tu Pedido &amp; Factura</h2>
+          <button id="clear-order-btn" class="btn-text-danger">Pedido Claro</button>
         </div>
 
         <!-- Order Items List -->
@@ -136,35 +136,35 @@
         <!-- Empty Order State -->
         <div id="empty-order" class="empty-state" hidden>
           <p class="empty-emoji">🧾</p>
-          <p>Your order is empty.</p>
-          <button id="go-menu-btn" class="btn-primary">Browse Menu</button>
+          <p>Tu pedido está vacío.</p>
+          <button id="go-menu-btn" class="btn-primary">Explorar Menú</button>
         </div>
 
         <!-- Bill Summary -->
         <div id="bill-summary" class="bill-summary" hidden>
           <div class="bill-row">
-            <span>Subtotal</span>
+            <span>Total Parcial</span>
             <span id="subtotal-amount">$0.00</span>
           </div>
           <div class="bill-row">
-            <span>Service Charge (10%)</span>
+            <span>Cargo por Servicio (10%)</span>
             <span id="service-amount">$0.00</span>
           </div>
           <div class="bill-row total">
             <span>Total</span>
             <span id="total-amount">$0.00</span>
           </div>
-          <button id="place-order-btn" class="btn-primary">Place Order</button>
+          <button id="place-order-btn" class="btn-primary">Realizar Pedido</button>
         </div>
       </main>
 
       <!-- PROFILE / ACCOUNT VIEW -->
       <main id="profile-view" class="main-content" hidden>
         <div class="profile-card">
-          <div class="profile-avatar-lg" id="profile-initial">A</div>
-          <h2 id="profile-name">Ali bin Ahmad</h2>
-          <p class="subtitle">Registered Kopitiam Member</p>
-          <button id="logout-btn" class="btn-outline-danger">Sign Out</button>
+          <div class="profile-avatar-lg" id="profile-initial">X</div>
+          <h2 id="profile-name">Xavier Cortez</h2>
+          <p class="subtitle">Miembro Registrado de la Cafetería</p>
+          <button id="logout-btn" class="btn-outline-danger">Desconectar</button>
         </div>
       </main>
 
@@ -172,7 +172,7 @@
       <nav class="bottom-nav" aria-label="Main Navigation">
         <button class="nav-item active" data-view="home-view">
           <span class="nav-icon">🏠</span>
-          <span>Home</span>
+          <span>Hogar</span>
         </button>
 
         <button class="nav-center-btn" data-view="order-view" aria-label="View Order">
@@ -182,7 +182,7 @@
 
         <button class="nav-item" data-view="profile-view">
           <span class="nav-icon">👤</span>
-          <span>Profile</span>
+          <span>Perfil</span>
         </button>
       </nav>
     </div>
